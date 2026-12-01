@@ -7,13 +7,13 @@
   <clipPath id="language-bar"><rect x="28" y="70" width="364" height="10" rx="5"/></clipPath>
   <g clip-path="url(#language-bar)">
     <rect x="28" y="70" width="364" height="10" fill="#30363d"/>
-    <rect x="28.00" y="70" width="113.50" height="10" fill="#f1e05a"/>
-    <rect x="141.50" y="70" width="83.46" height="10" fill="#3572a5"/>
-    <rect x="224.96" y="70" width="71.40" height="10" fill="#3178c6"/>
-    <rect x="296.36" y="70" width="23.19" height="10" fill="#b07219"/>
-    <rect x="319.55" y="70" width="19.53" height="10" fill="#dea584"/>
-    <rect x="339.08" y="70" width="16.91" height="10" fill="#e34c26"/>
-    <rect x="355.99" y="70" width="15.04" height="10" fill="#701516"/>
+    <rect x="28.00" y="70" width="113.49" height="10" fill="#f1e05a"/>
+    <rect x="141.49" y="70" width="83.45" height="10" fill="#3572a5"/>
+    <rect x="224.95" y="70" width="71.40" height="10" fill="#3178c6"/>
+    <rect x="296.34" y="70" width="23.18" height="10" fill="#b07219"/>
+    <rect x="319.53" y="70" width="19.53" height="10" fill="#dea584"/>
+    <rect x="339.06" y="70" width="16.91" height="10" fill="#e34c26"/>
+    <rect x="355.97" y="70" width="15.06" height="10" fill="#701516"/>
     <rect x="371.03" y="70" width="10.32" height="10" fill="#563d7c"/>
     <rect x="381.35" y="70" width="3.39" height="10" fill="#f05138"/>
     <rect x="384.74" y="70" width="2.94" height="10" fill="#89e051"/>
