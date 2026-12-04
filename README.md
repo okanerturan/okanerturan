@@ -1,9 +1,9 @@
 # Okan Erturan
 
-Product engineer building native macOS apps, small web products and tools for AI coding agents, usually because something annoyed me enough to automate it.
+I'm a tinkerer building small web products, experimental projects and tools for AI coding agents. I take inspiration from things that annoy me enough to automate, or day to day needs.
 
 ✨ now: Tiny Tirana, DirWiz and Krahaso<br>
-💼 open to product engineering roles and small client builds: [okanert@gmail.com](mailto:okanert@gmail.com)<br>
+💼 Open to collaboration: [okanert@gmail.com](mailto:okanert@gmail.com)<br>
 📍 Tirana, Albania
 
 [Email](mailto:okanert@gmail.com) · [LinkedIn](https://www.linkedin.com/in/okanerturan/) · [CodePen](https://codepen.io/skymorphosis)
