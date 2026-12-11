@@ -67,7 +67,8 @@ function wait(ms) {
 async function requestJson(url, options = {}, label = "request") {
   let lastError;
   let retryDelayMs = 750;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const attempts = 5;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
       const response = await fetch(url, {
         ...options,
@@ -81,23 +82,34 @@ async function requestJson(url, options = {}, label = "request") {
       if (response.ok) return response.json();
 
       const detail = (await response.text()).replace(/\s+/g, " ").slice(0, 240);
-      const retryable = response.status === 429
+      const rateLimited = response.status === 429
+        || (response.status === 403 && (/rate limit/i.test(detail) || response.headers.get("x-ratelimit-remaining") === "0"));
+      const retryable = rateLimited
         || response.status >= 500
-        || (response.status === 403 && /secondary rate limit|temporarily unavailable/i.test(detail));
+        || (response.status === 403 && /temporarily unavailable/i.test(detail));
       lastError = new Error(`${label} failed: ${response.status}${detail ? ` (${detail})` : ""}`);
       lastError.status = response.status;
       lastError.retryable = retryable;
+      // A rate limit needs a real pause: GitHub asks for at least a minute on a secondary limit
+      // when it sends no retry-after, and the old 0.75 s / 1.5 s retries failed every run from
+      // 7 to 11 Dec 2026. Use retry-after, else the reset time, else a minute.
       const retryAfterSeconds = Number(response.headers.get("retry-after"));
+      const resetSeconds = Number(response.headers.get("x-ratelimit-reset"));
       if (Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0) {
-        retryDelayMs = Math.min(retryAfterSeconds * 1_000, 60_000);
+        retryDelayMs = Math.min(retryAfterSeconds * 1_000 + 1_000, 90_000);
+      } else if (rateLimited && response.headers.get("x-ratelimit-remaining") === "0" && Number.isFinite(resetSeconds)) {
+        retryDelayMs = Math.min(Math.max(resetSeconds * 1_000 - Date.now(), 0) + 1_000, 90_000);
+      } else if (rateLimited) {
+        retryDelayMs = 60_000;
       }
-      if (!retryable || attempt === 3) throw lastError;
+      if (rateLimited) console.warn(`${label}: rate limited, waiting ${Math.round(retryDelayMs / 1_000)} s (attempt ${attempt} of ${attempts})`);
+      if (!retryable || attempt === attempts) throw lastError;
     } catch (error) {
       lastError = error;
-      if (error.retryable === false || attempt === 3) throw error;
+      if (error.retryable === false || attempt === attempts) throw error;
     }
     await wait(retryDelayMs);
-    retryDelayMs *= 2;
+    if (retryDelayMs < 60_000) retryDelayMs *= 2;
   }
   throw lastError;
 }
@@ -268,6 +280,9 @@ async function loadRecentCommits() {
       // (failed runs 6 and 9 Nov 2026). The same query a few seconds later usually completes.
       let result;
       for (let attempt = 1; ; attempt++) {
+        // Commit search allows 30 requests a minute; six months can take far more pages than
+        // that, so space the calls out instead of bursting into the limit.
+        await wait(2_100);
         result = await requestGitHub(
           `/search/commits?q=${query}&sort=author-date&order=desc&per_page=100&page=${page}`,
           `GitHub commit search ${range} page ${page}`,
