@@ -6,25 +6,27 @@ I'm a tinkerer building small web products, experimental projects and tools for 
 💼 Open to collaboration: [okanert@gmail.com](mailto:okanert@gmail.com)<br>
 📍 Tirana, Albania
 
-[Email](mailto:okanert@gmail.com) · [LinkedIn](https://www.linkedin.com/in/okanerturan/) · [CodePen](https://codepen.io/skymorphosis)
+[Website](https://okanerturan.com) · [Email](mailto:okanert@gmail.com) · [LinkedIn](https://www.linkedin.com/in/okanerturan/) · [CodePen](https://codepen.io/skymorphosis)
 
 ## Products
 
 | Product | What it does | Status |
 |---|---|---|
-| **[Tiny Tirana](https://tirana.fyi/?ref=github)** | An isometric pixel art map of Tirana, painted by a diffusion model. Live planes, real bus timetable, 46 landmarks ([repo](https://github.com/okanerturan/tiny-tirana)) | live |
-| **[DirWiz](https://dirwiz.app/?ref=github)** | See where your disk went. A native macOS disk analyser with a Metal treemap | on sale, $9.99 |
+| **[Tiny Tirana](https://tirana.fyi/?ref=github)** | An isometric pixel art map of Tirana, painted by a diffusion model, with live planes and a real bus timetable ([repo](https://github.com/okanerturan/tiny-tirana)) | live |
+| **[DirWiz](https://dirwiz.app/?ref=github)** | See where your disk went. A native macOS disk analyser with a Metal treemap | $9.99 |
 | **[Krahaso](https://krahaso.net/?ref=github)** | The same product in every Albanian shop, on one page | live |
 | **[FightBench](https://fightbench.com/?ref=github)** | Coding agents fight each other as stick figures | live |
-| **[CropSize](https://cropsize.pages.dev/?ref=github)** | Crop a scan and print it at its real physical size | live |
+| **[CropSize](https://cropsize.pages.dev/?ref=github)** | Crop a scan and print it at its real physical size ([repo](https://github.com/okanerturan/cropsize)) | live |
+| **[How the world saw Atatürk](https://ataturk.fyi/?ref=github)** | Documented voices on Atatürk arranged on a spiral portrait, in English and Turkish ([repo](https://github.com/okanerturan/how-the-world-saw-ataturk)) | live |
+| **[BoxitApp](https://boxitapp.uk/?ref=github)** | Moving inventory with QR-labeled boxes and offline reads. Web app open, iOS in TestFlight beta | live |
 
 ## More work
 
-* 🤖 claude code: [statusblocks](https://github.com/okanerturan/claude-statusblocks), [plugins](https://github.com/okanerturan/claude-plugins), [amiguito](https://github.com/okanerturan/amiguito)
+* 🤖 coding agents: [claude-statusblocks](https://github.com/okanerturan/claude-statusblocks), [agy-statusblocks](https://github.com/okanerturan/agy-statusblocks), [codex-statusblocks](https://github.com/okanerturan/codex-statusblocks), [plugins](https://github.com/okanerturan/claude-plugins), [opencode youtube](https://github.com/okanerturan/opencode-youtube-native), [model wiring](https://github.com/okanerturan/model-wiring), [amiguito](https://github.com/okanerturan/amiguito)
 * 🛠 dev tools: [reqres copier](https://github.com/okanerturan/devtools-reqres-copier), [netstats](https://github.com/okanerturan/MacNetStatsTerm), [gcp audit](https://github.com/okanerturan/gcp-audit-dashboard), [github blocks](https://github.com/okanerturan/github-blocks)
 * 📡 data and feeds: [news extractor](https://github.com/okanerturan/news-extractor), [news gatherer](https://github.com/okanerturan/news-gatherer), [tirana transit](https://github.com/okanerturan/tirana-transit)
 * 🔤 language: [foljapp](https://github.com/okanerturan/foljapp), [kolay türkçe](https://github.com/okanerturan/kolay-turkce), [xcstrings](https://github.com/okanerturan/xcstrings-translator-react)
-* 🌐 apps: [tinyvoice](https://github.com/okanerturan/tinyvoice), [catching](https://github.com/okanerturan/catching-app), [muggy](https://github.com/okanerturan/muggy), [anime tracker](https://github.com/okanerturan/anime-tracker)
+* 🌐 apps and audio: [clearmic studio](https://github.com/okanerturan/clearmic-studio), [tinyvoice](https://github.com/okanerturan/tinyvoice), [catching](https://github.com/okanerturan/catching-app), [muggy](https://github.com/okanerturan/muggy), [anime tracker](https://github.com/okanerturan/anime-tracker)
 * 🎮 games and visuals: [epoch td](https://github.com/okanerturan/epoch-td), [quarterlink](https://github.com/okanerturan/quarterlink), [particles](https://github.com/okanerturan/reactive-particle-demo), [anagramator](https://github.com/okanerturan/anagramator)
 * ☕ java and spring: [library api](https://github.com/okanerturan/getir-bootcamp-library-management-system), [vet api](https://github.com/okanerturan/Veterinary-Management-System-API), [todo api](https://github.com/okanerturan/techcareer_todo_assignment), [tourism agency](https://github.com/okanerturan/TourismAgencySystem), [rent a car](https://github.com/okanerturan/RentACar)
 
@@ -65,8 +67,8 @@ I'm a tinkerer building small web products, experimental projects and tools for 
 ## GitHub Snapshot
 
 <p>
-  <img width="410" alt="Okan's GitHub stats" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-stats.svg">
-  <img width="410" alt="Top languages across Okan's public repositories" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-languages.svg">
+  <img width="418" alt="Okan's GitHub stats" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-stats.svg">
+  <img width="418" alt="Top languages across Okan's public repositories" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-languages.svg">
 </p>
 
 </details>
