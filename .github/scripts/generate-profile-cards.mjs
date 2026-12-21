@@ -430,7 +430,11 @@ function formatNumber(value) {
   return new Intl.NumberFormat("en-US").format(value || 0);
 }
 
-function renderStatsSvg(profile, repositories) {
+function renderStatsSvg(profile, repositories, theme = "dark") {
+  const dark = theme !== "light";
+  const colors = dark
+    ? { bg: palette.bg, line: palette.line, text: palette.text, muted: palette.muted, accent: palette.blue }
+    : { bg: "#ffffff", line: "#d0d7de", text: "#1f2328", muted: "#656d76", accent: "#0969da" };
   const originalRepositories = repositories.filter((repository) => !repository.fork);
   const stats = [
     { label: "Public repos", value: profile.public_repos },
@@ -447,18 +451,22 @@ function renderStatsSvg(profile, repositories) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" role="img" aria-label="GitHub at a glance for ${xml(profileUser)}">
   <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }</style>
-  <rect width="420" height="190" rx="18" fill="${palette.bg}"/>
-  <text x="34" y="39" font-size="23" font-weight="800" fill="${palette.text}">GitHub at a glance</text>
-  <path d="M210 58V170" stroke="${palette.line}"/>
-  <path d="M24 113H396" stroke="${palette.line}"/>
+  <rect x="0.5" y="0.5" width="419" height="189" rx="18" fill="${colors.bg}" stroke="${colors.line}"/>
+  <text x="34" y="39" font-size="23" font-weight="800" fill="${colors.text}">GitHub at a glance</text>
+  <path d="M210 58V170" stroke="${colors.line}"/>
+  <path d="M24 113H396" stroke="${colors.line}"/>
   ${stats.map((stat, index) => `
-  <text x="${positions[index].x}" y="${positions[index].y}" font-size="25" font-weight="800" fill="${index === 0 ? palette.blue : palette.text}">${formatNumber(stat.value)}</text>
-  <text x="${positions[index].x}" y="${positions[index].y + 22}" font-size="13" fill="${palette.muted}">${xml(stat.label)}</text>`).join("")}
+  <text x="${positions[index].x}" y="${positions[index].y}" font-size="25" font-weight="800" fill="${index === 0 ? colors.accent : colors.text}">${formatNumber(stat.value)}</text>
+  <text x="${positions[index].x}" y="${positions[index].y + 22}" font-size="13" fill="${colors.muted}">${xml(stat.label)}</text>`).join("")}
 </svg>
 `;
 }
 
-function renderLanguagesSvg(languages, repositoryCount) {
+function renderLanguagesSvg(languages, repositoryCount, theme = "dark") {
+  const dark = theme !== "light";
+  const colors = dark
+    ? { bg: palette.bg, line: palette.line, text: palette.text, muted: palette.muted }
+    : { bg: "#ffffff", line: "#d0d7de", text: "#1f2328", muted: "#656d76" };
   const totalBytes = languages.reduce((sum, language) => sum + language.bytes, 0);
   const topLanguages = languages.slice(0, 6).map((language) => ({
     ...language,
@@ -479,19 +487,19 @@ function renderLanguagesSvg(languages, repositoryCount) {
     const percentage = language.percentage >= 10 ? language.percentage.toFixed(0) : language.percentage.toFixed(1);
     return `
   <circle cx="${x}" cy="${y - 5}" r="5" fill="${language.color}"/>
-  <text x="${x + 12}" y="${y}" font-size="13" font-weight="600" fill="${palette.text}">${xml(language.name)}</text>
-  <text x="${x + 159}" y="${y}" text-anchor="end" font-size="12" fill="${palette.muted}">${percentage}%</text>`;
+  <text x="${x + 12}" y="${y}" font-size="13" font-weight="600" fill="${colors.text}">${xml(language.name)}</text>
+  <text x="${x + 159}" y="${y}" text-anchor="end" font-size="12" fill="${colors.muted}">${percentage}%</text>`;
   }).join("");
   const aria = topLanguages.map((language) => `${language.name} ${language.percentage.toFixed(1)}%`).join(", ");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" role="img" aria-label="Top languages: ${xml(aria)}">
   <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }</style>
-  <rect width="420" height="190" rx="18" fill="${palette.bg}"/>
-  <text x="28" y="35" font-size="23" font-weight="800" fill="${palette.text}">Top languages</text>
-  <text x="28" y="56" font-size="12" fill="${palette.muted}">${repositoryCount} owned public repos • excluding forks and archives</text>
+  <rect x="0.5" y="0.5" width="419" height="189" rx="18" fill="${colors.bg}" stroke="${colors.line}"/>
+  <text x="28" y="35" font-size="23" font-weight="800" fill="${colors.text}">Top languages</text>
+  <text x="28" y="56" font-size="12" fill="${colors.muted}">${repositoryCount} owned public repos • excluding forks and archives</text>
   <clipPath id="language-bar"><rect x="28" y="70" width="364" height="10" rx="5"/></clipPath>
   <g clip-path="url(#language-bar)">
-    <rect x="28" y="70" width="364" height="10" fill="${palette.line}"/>
+    <rect x="28" y="70" width="364" height="10" fill="${colors.line}"/>
     ${barSegments}
   </g>${rows}
 </svg>
@@ -523,5 +531,7 @@ if (missingCovers.length) {
 writeFileSync(`${outDir}/profile-facts.svg`, renderFactsSvg(commitData.commits));
 writeFileSync(`${outDir}/profile-facts-light.svg`, renderFactsSvg(commitData.commits, "light"));
 writeFileSync(`${outDir}/profile-stats.svg`, renderStatsSvg(profile, repositories));
+writeFileSync(`${outDir}/profile-stats-light.svg`, renderStatsSvg(profile, repositories, "light"));
 writeFileSync(`${outDir}/profile-languages.svg`, renderLanguagesSvg(languages, languageRepositories.length));
+writeFileSync(`${outDir}/profile-languages-light.svg`, renderLanguagesSvg(languages, languageRepositories.length, "light"));
 console.log(`Generated profile cards from ${commitData.commits.length} public commits and ${languageRepositories.length} repositories`);

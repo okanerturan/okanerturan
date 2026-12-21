@@ -67,8 +67,16 @@ I'm a tinkerer building small web products, experimental projects and tools for 
 ## GitHub Snapshot
 
 <p>
-  <img width="418" alt="Okan's GitHub stats" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-stats.svg">
-  <img width="418" alt="Top languages across Okan's public repositories" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-languages.svg">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-stats.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-stats-light.svg">
+    <img width="418" alt="Okan's GitHub stats" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-stats.svg">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-languages.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-languages-light.svg">
+    <img width="418" alt="Top languages across Okan's public repositories" src="https://raw.githubusercontent.com/okanerturan/okanerturan/output/profile-languages.svg">
+  </picture>
 </p>
 
 </details>
