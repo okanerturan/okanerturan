@@ -6,12 +6,12 @@
   <path d="M210 58V170" stroke="#d0d7de"/>
   <path d="M24 113H396" stroke="#d0d7de"/>
   
-  <text x="34" y="84" font-size="25" font-weight="800" fill="#0969da">78</text>
+  <text x="34" y="84" font-size="25" font-weight="800" fill="#0969da">79</text>
   <text x="34" y="106" font-size="13" fill="#656d76">Public repos</text>
-  <text x="225" y="84" font-size="25" font-weight="800" fill="#1f2328">68</text>
+  <text x="225" y="84" font-size="25" font-weight="800" fill="#1f2328">69</text>
   <text x="225" y="106" font-size="13" fill="#656d76">Original repos</text>
   <text x="34" y="151" font-size="25" font-weight="800" fill="#1f2328">30</text>
   <text x="34" y="173" font-size="13" fill="#656d76">Stars earned</text>
-  <text x="225" y="151" font-size="25" font-weight="800" fill="#1f2328">39</text>
+  <text x="225" y="151" font-size="25" font-weight="800" fill="#1f2328">40</text>
   <text x="225" y="173" font-size="13" fill="#656d76">Followers</text>
 </svg>
