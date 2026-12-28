@@ -7,16 +7,16 @@
   <clipPath id="language-bar"><rect x="28" y="70" width="364" height="10" rx="5"/></clipPath>
   <g clip-path="url(#language-bar)">
     <rect x="28" y="70" width="364" height="10" fill="#30363d"/>
-    <rect x="28.00" y="70" width="103.83" height="10" fill="#3572a5"/>
-    <rect x="131.83" y="70" width="93.03" height="10" fill="#f1e05a"/>
-    <rect x="224.87" y="70" width="59.80" height="10" fill="#3178c6"/>
-    <rect x="284.67" y="70" width="20.44" height="10" fill="#dea584"/>
-    <rect x="305.11" y="70" width="19.05" height="10" fill="#b07219"/>
-    <rect x="324.15" y="70" width="18.29" height="10" fill="#8b949e"/>
-    <rect x="342.45" y="70" width="13.84" height="10" fill="#e34c26"/>
-    <rect x="356.28" y="70" width="12.03" height="10" fill="#701516"/>
-    <rect x="368.31" y="70" width="8.82" height="10" fill="#563d7c"/>
-    <rect x="377.13" y="70" width="3.50" height="10" fill="#555555"/>
+    <rect x="28.00" y="70" width="103.77" height="10" fill="#3572a5"/>
+    <rect x="131.77" y="70" width="93.25" height="10" fill="#f1e05a"/>
+    <rect x="225.01" y="70" width="59.76" height="10" fill="#3178c6"/>
+    <rect x="284.78" y="70" width="20.43" height="10" fill="#dea584"/>
+    <rect x="305.20" y="70" width="19.03" height="10" fill="#b07219"/>
+    <rect x="324.24" y="70" width="18.28" height="10" fill="#8b949e"/>
+    <rect x="342.52" y="70" width="13.79" height="10" fill="#e34c26"/>
+    <rect x="356.31" y="70" width="12.02" height="10" fill="#701516"/>
+    <rect x="368.33" y="70" width="8.81" height="10" fill="#563d7c"/>
+    <rect x="377.14" y="70" width="3.50" height="10" fill="#555555"/>
   </g>
   <circle cx="32" cy="103" r="5" fill="#3572a5"/>
   <text x="44" y="108" font-size="13" font-weight="600" fill="#e6edf3">Python</text>
